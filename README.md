@@ -23,6 +23,17 @@ flowchart TD
 - The computer sends position requests over USB serial to an ESP32 that drives the arm servos through a PCA9685 controller.
 - The team documented the build with prototype photographs and a demonstration video.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| Overhead USB camera | Locates the object on the work surface | OpenCV capture with ArUco calibration. |
+| Host computer | Runs color detection and robot-coordinate mapping | Python, OpenCV, NumPy, SciPy, and serial communication. |
+| ESP32 DevKit | Receives serial commands and updates the servos | PlatformIO esp32dev target. |
+| PCA9685 | Provides servo PWM | Six used channels mapped to five joints and the gripper. |
+| Servo motors and gripper | Move five arm joints and open or close the tool | Six addressable outputs. Servo model is undocumented. |
+| ArUco work surface | Defines calibration reference points | Four corner marker IDs in the Python code. |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -49,3 +60,25 @@ flowchart TD
 
 - [source/firmware/platformio.ini](source/firmware/platformio.ini)
 - [source/firmware/src/main.cpp](source/firmware/src/main.cpp)
+- [source/host/.gitignore](source/host/.gitignore)
+- [source/host/calibration_sliders.py](source/host/calibration_sliders.py)
+- [source/host/generate_aruco.py](source/host/generate_aruco.py)
+- [source/host/grid_mapper.py](source/host/grid_mapper.py)
+- [source/host/requirements.txt](source/host/requirements.txt)
+- [source/host/vision_sort.py](source/host/vision_sort.py)
+
+## Release notes
+
+- A four-person capstone prototype. Host code contains physical calibration values from the team's setup, so use fresh calibration for a different rig.
+- For the Python tools, set VISIONSORT_SERIAL_PORT to the port for your own ESP32. Calibrate a different work surface and save its recorded_grid.txt before enabling arm motion.
+
+## Project images
+
+![VisionSort capstone arm and overhead camera next to the marked work surface.](assets/docs/arm-prototype.webp)
+*VisionSort capstone arm and overhead camera next to the marked work surface.*
+
+![VisionSort prototype gripper picking up a cube above its calibration markers.](assets/docs/gripper-in-use.webp)
+*VisionSort prototype gripper picking up a cube above its calibration markers.*
+
+![Close view of the capstone arm and its gripper in the prototype.](assets/gripper-detail.webp)
+*Close view of the capstone arm and its gripper in the prototype.*
