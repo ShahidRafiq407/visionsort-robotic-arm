@@ -2,7 +2,7 @@
 
 A five-degree-of-freedom pick-and-place arm built by a four-person capstone team. An overhead camera helps the arm locate objects on a calibrated work surface.
 
-**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete VisionSort Robotic Arm guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/visionsort-robotic-arm/).
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete VisionSort Robotic Arm guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/color-sorting-robotic-arm/).
 
 ![VisionSort robotic arm and overhead camera next to the calibrated work surface](assets/project.webp)
 
